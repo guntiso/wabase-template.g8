@@ -21,6 +21,12 @@ ThisBuild / version      := "0.1.0-SNAPSHOT"
 val wabaseVersion      = "8.1.2"
 val comSunActivationV  = "2.0.1"
 val comSunMailV        = "2.0.2"
+// Same flags the sbt shell script sets for itself. Forked run/test JVMs do not
+// inherit those, and Scala 3 on JDK 25 hits both without them.
+val forkedJavaOptions = Seq(
+  "--enable-native-access=ALL-UNNAMED",
+  "--sun-misc-unsafe-memory-access=allow",
+)
 
 javacOptions ++= Seq("-source", "25", "-target", "25", "-Xlint")
 initialize := {
@@ -40,17 +46,17 @@ lazy val dependencies = Seq(
   "org.hsqldb"                  %  "hsqldb"                 % "2.7.4",
 
   ("io.swagger.core.v3"         %  "swagger-jaxrs2-jakarta" % "2.2.54")
-    .exclude("jakarta.activation", "jakarta.activation-api"),
+    .exclude("jakarta.activation" % "jakarta.activation-api"),
 
   "org.xhtmlrenderer"           %  "flying-saucer-pdf"      % "10.5.0",
 
   // Keep simple-java-mail: exclude other mail/activation
   ("org.simplejavamail"         %  "simple-java-mail"       % "9.3.2")
-    .exclude("org.eclipse.angus", "angus-mail")
-    .exclude("org.eclipse.angus", "angus-activation")
-    .exclude("jakarta.mail", "jakarta.mail-api")
-    .exclude("jakarta.activation", "jakarta.activation-api")
-    .exclude("com.sun.activation", "jakarta.activation"),
+    .exclude("org.eclipse.angus"  % "angus-mail")
+    .exclude("org.eclipse.angus"  % "angus-activation")
+    .exclude("jakarta.mail"       % "jakarta.mail-api")
+    .exclude("jakarta.activation" % "jakarta.activation-api")
+    .exclude("com.sun.activation" % "jakarta.activation"),
 
   // for custom data validations
   "org.graalvm.js"              %  "js"                     % "25.3.4.1",
@@ -77,6 +83,8 @@ lazy val commonSettings = Seq(
     "-encoding", "utf8"
   ),
   fork := true,
+  Compile / javaOptions ++= forkedJavaOptions,
+  Test / javaOptions ++= forkedJavaOptions,
   Test / testOptions += Tests.Argument(TestFrameworks.ScalaTest, "-oDS")
 )
 
@@ -160,9 +168,6 @@ lazy val root = (project in file("."))
       "MavenRepository" at "https://mvnrepository.com"
     ),
 
-    // avoid snapshot churn in CI
-    ThisBuild / updateOptions := updateOptions.value.withLatestSnapshots(false),
-
     commonSettings,
     mojozSettings,
     assemblySettings,
@@ -193,7 +198,7 @@ lazy val it = (project in file("src/it"))
   .settings(
     publish / skip := true,
     libraryDependencies ++= (integrationTestDependencies ++ testsDependencies),
-    Test / javaOptions := Seq("-Xmx2G"),
+    Test / javaOptions ++= Seq("-Xmx2G"),
     Test / parallelExecution := false,
     Test / resourceDirectory := baseDirectory.value / "resources",
     Test / scalaSource := baseDirectory.value / "scala",

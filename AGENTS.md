@@ -73,7 +73,7 @@ Defined in `src/main/g8/default.properties`:
 
 - Scala 3.9.0
 - Java 25 required
-- sbt 2.0.7
+- sbt 2.1.3
 - Wabase `8.1.2`
 - Integration tests in separate `it` sbt subproject (`src/it/`)
 - Test framework: ScalaTest 3.2.20

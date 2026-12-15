@@ -19,9 +19,13 @@ lazy val root = (project in file("."))
       ()
     },
     Test / g8Test := Def.uncached(scripted.evaluated),
+    // Scripted starts sbt from the launcher jar, so it does not get the flags
+    // the sbt shell script adds (--enable-native-access, Unsafe allow).
     scriptedLaunchOpts ++= List(
       "--add-opens=java.base/java.util=ALL-UNNAMED",
       "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--enable-native-access=ALL-UNNAMED",
+      "--sun-misc-unsafe-memory-access=allow",
       "-Xms1024m", "-Xmx1024m", "-XX:ReservedCodeCacheSize=128m", "-Xss2m", "-Dfile.encoding=UTF-8",
       "-DHOST=http://localhost:8082", "-DPORT=8082", "-DAPP_HOME=./app-home-example",
       "-DMAIN_DB_URL=jdbc:hsqldb:mem:mymemdb", "-DMAIN_DB_USER=SA", "-DMAIN_DB_PWD=",
