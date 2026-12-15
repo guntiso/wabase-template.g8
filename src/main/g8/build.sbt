@@ -38,8 +38,8 @@ initialize := {
 
 lazy val dependencies = Seq(
   "org.wabase"                  %% "wabase"                 % wabaseVersion,
-  "org.bouncycastle"            %  "bcprov-jdk18on"         % "1.85.2",
-  "org.bouncycastle"            %  "bcpkix-jdk18on"         % "1.85",
+  "org.bouncycastle"            %  "bcprov-jdk18on"         % "1.87",
+  "org.bouncycastle"            %  "bcpkix-jdk18on"         % "1.87",
   "com.github.jwt-scala"        %% "jwt-core"               % "11.0.4",
   "com.github.jwt-scala"        %% "jwt-json-common"        % "11.0.4",
   "io.github.samueleresca"      %% "pekko-quartz-scheduler" % "1.3.0-pekko-1.1.x",
