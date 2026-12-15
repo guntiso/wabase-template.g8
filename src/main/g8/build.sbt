@@ -18,7 +18,7 @@ import scala.collection.immutable
 ThisBuild / scalaVersion := "3.9.0" // 2.13.18
 ThisBuild / version      := "0.1.0-SNAPSHOT"
 
-val wabaseVersion      = "8.1.2"
+val wabaseVersion      = "8.1.4"
 val comSunActivationV  = "2.0.1"
 val comSunMailV        = "2.0.2"
 // Same flags the sbt shell script sets for itself. Forked run/test JVMs do not

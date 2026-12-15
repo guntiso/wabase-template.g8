@@ -3,7 +3,7 @@ resolvers ++= Seq(
 )
 
 libraryDependencies ++= Seq(
-  "org.wabase" %% "wabase" % "8.1.2",
+  "org.wabase" %% "wabase" % "8.1.4",
 )
 
 addSbtPlugin("org.mojoz"          % "sbt-mojoz"     % "9.1.1")
