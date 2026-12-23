@@ -38,7 +38,7 @@ lazy val dependencies = Seq(
   "org.hsqldb"                  %  "hsqldb"                 % "2.7.4",
 
   ("io.swagger.core.v3"         %  "swagger-jaxrs2-jakarta" % "2.2.54")
-    .exclude("com.sun.activation", "jakarta.activation"),
+    .exclude("com.sun.activation" % "jakarta.activation"),
 
   "org.xhtmlrenderer"           %  "flying-saucer-pdf"      % "10.5.0",
 
@@ -139,9 +139,6 @@ lazy val root = (project in file("."))
       "Typesafe Simple Repository" at "https://repo.typesafe.com/typesafe/simple/maven-releases",
       "MavenRepository" at "https://mvnrepository.com"
     ),
-
-    // avoid snapshot churn in CI
-    ThisBuild / updateOptions := updateOptions.value.withLatestSnapshots(false),
 
     commonSettings,
     mojozSettings,
