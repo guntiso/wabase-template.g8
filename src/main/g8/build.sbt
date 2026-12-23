@@ -55,7 +55,7 @@ lazy val testsDependencies = Seq(
 
 lazy val integrationTestDependencies = Seq(
   ("org.wabase" %% "wabase" % wabaseVersion % Test).classifier("tests"),
-  "com.icegreen" % "greenmail" % "2.1.3" % Test
+  "com.icegreen" % "greenmail" % "2.1.18" % Test
 )
 
 lazy val commonSettings = Seq(
