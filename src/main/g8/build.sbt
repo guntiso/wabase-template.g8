@@ -40,7 +40,7 @@ lazy val dependencies = Seq(
   ("io.swagger.core.v3"         %  "swagger-jaxrs2-jakarta" % "2.2.56")
     .exclude("com.sun.activation" % "jakarta.activation"),
 
-  "org.xhtmlrenderer"           %  "flying-saucer-pdf"      % "10.5.0",
+  "org.xhtmlrenderer"           %  "flying-saucer-pdf"      % "10.9.0",
 
   "org.simplejavamail"          %  "simple-java-mail"       % "9.3.13",
 
