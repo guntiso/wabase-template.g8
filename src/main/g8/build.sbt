@@ -45,8 +45,8 @@ lazy val dependencies = Seq(
   "org.simplejavamail"          %  "simple-java-mail"       % "9.3.13",
 
   // for custom data validations
-  "org.graalvm.js"              %  "js"                     % "25.3.4.1",
-  "org.graalvm.js"              %  "js-scriptengine"        % "25.3.4.1",
+  "org.graalvm.js"              %  "js"                     % "25.6.5.1",
+  "org.graalvm.js"              %  "js-scriptengine"        % "25.6.5.1",
 )
 
 lazy val testsDependencies = Seq(
