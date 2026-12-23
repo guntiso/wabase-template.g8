@@ -77,4 +77,4 @@ Defined in `src/main/g8/default.properties`:
 - Wabase `9.0.0-SNAPSHOT`
 - Integration tests in separate `it` sbt subproject (`src/it/`)
 - Test framework: ScalaTest 3.2.20
-- SMTP: Simple Java Mail 9.3.2
+- SMTP: Simple Java Mail 9.3.13

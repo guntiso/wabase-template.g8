@@ -42,7 +42,7 @@ lazy val dependencies = Seq(
 
   "org.xhtmlrenderer"           %  "flying-saucer-pdf"      % "10.5.0",
 
-  "org.simplejavamail"          %  "simple-java-mail"       % "9.3.2",
+  "org.simplejavamail"          %  "simple-java-mail"       % "9.3.13",
 
   // for custom data validations
   "org.graalvm.js"              %  "js"                     % "25.3.4.1",
