@@ -18,7 +18,7 @@ import scala.collection.immutable
 ThisBuild / scalaVersion := "3.9.0" // 2.13.18
 ThisBuild / version      := "0.1.0-SNAPSHOT"
 
-val wabaseVersion      = "9.0.0-SNAPSHOT"
+val wabaseVersion      = "9.0.0"
 
 javacOptions ++= Seq("-source", "25", "-target", "25", "-Xlint")
 initialize := {
@@ -135,7 +135,6 @@ lazy val root = (project in file("."))
     libraryDependencies ++= dependencies ++ testsDependencies,
 
     resolvers ++= Seq(
-      "snapshots" at "https://central.sonatype.com/repository/maven-snapshots",
       "Typesafe Simple Repository" at "https://repo.typesafe.com/typesafe/simple/maven-releases",
       "MavenRepository" at "https://mvnrepository.com"
     ),

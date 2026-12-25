@@ -1,9 +1,5 @@
-resolvers ++= Seq(
-  "snapshots" at "https://central.sonatype.com/repository/maven-snapshots",
-)
-
 libraryDependencies ++= Seq(
-  "org.wabase" %% "wabase" % "9.0.0-SNAPSHOT",
+  "org.wabase" %% "wabase" % "9.0.0",
 )
 
 addSbtPlugin("org.mojoz"          % "sbt-mojoz"     % "10.0.0")
