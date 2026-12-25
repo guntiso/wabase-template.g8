@@ -33,7 +33,7 @@ response: {
           "required" : false,
           "schema" : {
             "type" : "string",
-            "format" : "date-time"
+            "pattern" : "^[0-9]{4}-[0-9]{2}-[0-9]{2}[ T_][0-9]{2}:[0-9]{2}(:[0-9]{2}(\\\\.[0-9]{1,9})?)?\$"
           }
         }, {
           "name" : "request_time_to",
@@ -41,7 +41,7 @@ response: {
           "required" : false,
           "schema" : {
             "type" : "string",
-            "format" : "date-time"
+            "pattern" : "^[0-9]{4}-[0-9]{2}-[0-9]{2}[ T_][0-9]{2}:[0-9]{2}(:[0-9]{2}(\\\\.[0-9]{1,9})?)?\$"
           }
         } ],
         "responses" : {
@@ -607,8 +607,8 @@ response: {
         "properties" : {
           "request_time" : {
             "type" : "string",
-            "format" : "date-time",
             "description" : "Request time",
+            "pattern" : "^[0-9]{4}-[0-9]{2}-[0-9]{2}[ T_][0-9]{2}:[0-9]{2}(:[0-9]{2}(\\\\.[0-9]{1,9})?)?\$",
             "readOnly" : false
           },
           "request_method" : {
@@ -762,8 +762,8 @@ response: {
           },
           "upload_time" : {
             "type" : "string",
-            "format" : "date-time",
             "description" : "Upload time",
+            "pattern" : "^[0-9]{4}-[0-9]{2}-[0-9]{2}[ T_][0-9]{2}:[0-9]{2}(:[0-9]{2}(\\\\.[0-9]{1,9})?)?\$",
             "readOnly" : false
           },
           "content_type" : {

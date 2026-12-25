@@ -8,15 +8,44 @@ create table audit(
 );
 comment on column audit.request_method is 'Customized audit column example';
 
-create table cron_job_status(
+create table cron_job_history(
+  uuid varchar(36),
+  job_name varchar(60) not null,
+  start_time timestamp not null,
+  end_time timestamp,
+  status text not null check (status in ('running', 'success', 'error')),
+  details text
+);
+comment on table cron_job_history is 'Job run history';
+
+create table cron_job_queue(
   id bigint,
-  cron_name varchar(50) not null,
-  status varchar(5) not null check (status in ('RUN', 'ERR', 'SUCC')),
-  report_time timestamp not null,
-  up_count integer default 0 not null,
-  succ_down_count integer default 0 not null,
-  err_down_count integer default 0 not null,
-  collision_count integer default 0 not null
+  job_name varchar(60) not null,
+  params bytea not null,
+  enqueued_time timestamp not null
+);
+comment on table cron_job_queue is 'Waiting job runs shared by all nodes. params is a Java object serialization.';
+
+create table cron_job_queue_seq(
+  id integer default 1,
+  next_id bigint default 0 not null
+);
+comment on table cron_job_queue_seq is 'One row (id = 1). next_id allocates cron_job_queue ids. Updating the row locks queue changes.';
+
+create table cron_job_status(
+  job_name varchar(60),
+  stats_since timestamp not null,
+  status text not null check (status in ('running', 'success', 'error')),
+  start_count bigint default 0 not null,
+  success_count bigint default 0 not null,
+  error_count bigint default 0 not null,
+  collision_count bigint default 0 not null,
+  last_run_status text check (last_run_status in ('success', 'error')),
+  last_start_time timestamp,
+  last_success_time timestamp,
+  last_success_details text,
+  last_error_time timestamp,
+  last_error_details text
 );
 comment on table cron_job_status is 'Automatic process status control';
 
@@ -62,6 +91,11 @@ create table file_info(
   sha_256 varchar(64) not null
 );
 
+create table files_on_disk(
+  path varchar(512)
+);
+comment on table files_on_disk is 'Aged stored file paths listed during file cleanup. Emptied when that step finishes.';
+
 create table person(
   code varchar(12),
   name varchar(80),
@@ -93,8 +127,16 @@ comment on column validation.message is 'Message - error message, if expression 
 
 create index idx_audit_request_time on audit(request_time);
 
-alter table cron_job_status add constraint pk_cron_job_status primary key (id);
-alter table cron_job_status add constraint uk_cron_job_status_cron_name unique(cron_name);
+alter table cron_job_history add constraint pk_cron_job_history primary key (uuid);
+create index idx_cron_job_history_start_time on cron_job_history(start_time);
+create index idx_cron_job_history_job_name_start_time on cron_job_history(job_name, start_time);
+
+alter table cron_job_queue add constraint pk_cron_job_queue primary key (id);
+create index idx_cron_job_queue_job_name_id on cron_job_queue(job_name, id);
+
+alter table cron_job_queue_seq add constraint pk_cron_job_queue_seq primary key (id);
+
+alter table cron_job_status add constraint pk_cron_job_status primary key (job_name);
 
 alter table deferred_file_body_info add constraint pk_deferred_file_body_info primary key (sha_256);
 
@@ -107,6 +149,8 @@ create index idx_deferred_request_username on deferred_request(username);
 alter table file_body_info add constraint pk_file_body_info primary key (sha_256);
 
 alter table file_info add constraint pk_file_info primary key (id);
+
+alter table files_on_disk add constraint pk_files_on_disk primary key (path);
 
 alter table person add constraint pk_person primary key (code);
 

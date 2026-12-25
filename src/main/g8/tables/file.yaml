@@ -13,3 +13,9 @@ columns:
   - size    ! long
   - path    ! 240
 pk: sha_256
+
+table:   files_on_disk
+comments: Aged stored file paths listed during file cleanup. Emptied when that step finishes.
+columns:
+  - path ! 512
+pk: path

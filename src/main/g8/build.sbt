@@ -18,9 +18,7 @@ import scala.collection.immutable
 ThisBuild / scalaVersion := "3.9.0" // 2.13.18
 ThisBuild / version      := "0.1.0-SNAPSHOT"
 
-val wabaseVersion      = "8.1.4"
-val comSunActivationV  = "2.0.1"
-val comSunMailV        = "2.0.2"
+val wabaseVersion      = "9.0.0"
 // Same flags the sbt shell script sets for itself. Forked run/test JVMs do not
 // inherit those, and Scala 3 on JDK 25 hits both without them.
 val forkedJavaOptions = Seq(
@@ -46,25 +44,15 @@ lazy val dependencies = Seq(
   "org.hsqldb"                  %  "hsqldb"                 % "2.7.4",
 
   ("io.swagger.core.v3"         %  "swagger-jaxrs2-jakarta" % "2.2.56")
-    .exclude("jakarta.activation" % "jakarta.activation-api"),
+    .exclude("com.sun.activation" % "jakarta.activation"),
 
   "org.xhtmlrenderer"           %  "flying-saucer-pdf"      % "10.9.0",
 
-  // Keep simple-java-mail: exclude other mail/activation
-  ("org.simplejavamail"         %  "simple-java-mail"       % "9.3.2")
-    .exclude("org.eclipse.angus"  % "angus-mail")
-    .exclude("org.eclipse.angus"  % "angus-activation")
-    .exclude("jakarta.mail"       % "jakarta.mail-api")
-    .exclude("jakarta.activation" % "jakarta.activation-api")
-    .exclude("com.sun.activation" % "jakarta.activation"),
+  "org.simplejavamail"          %  "simple-java-mail"       % "9.3.13",
 
   // for custom data validations
-  "org.graalvm.js"              %  "js"                     % "25.3.4.1",
-  "org.graalvm.js"              %  "js-scriptengine"        % "25.3.4.1",
-
-  // activation + mail implementation --> keep (com.sun.*)
-  "com.sun.activation"          %  "jakarta.activation"     % comSunActivationV,
-  "com.sun.mail"                %  "jakarta.mail"           % comSunMailV
+  "org.graalvm.js"              %  "js"                     % "25.6.5.1",
+  "org.graalvm.js"              %  "js-scriptengine"        % "25.6.5.1",
 )
 
 lazy val testsDependencies = Seq(
@@ -72,7 +60,8 @@ lazy val testsDependencies = Seq(
 )
 
 lazy val integrationTestDependencies = Seq(
-  ("org.wabase" %% "wabase" % wabaseVersion % Test).classifier("tests")
+  ("org.wabase" %% "wabase" % wabaseVersion % Test).classifier("tests"),
+  "com.icegreen" % "greenmail" % "2.1.18" % Test
 )
 
 lazy val commonSettings = Seq(
@@ -85,7 +74,9 @@ lazy val commonSettings = Seq(
   fork := true,
   Compile / javaOptions ++= forkedJavaOptions,
   Test / javaOptions ++= forkedJavaOptions,
-  Test / testOptions += Tests.Argument(TestFrameworks.ScalaTest, "-oDS")
+  Test / testOptions += Tests.Argument(TestFrameworks.ScalaTest, "-oDS"),
+  // race - sbt 2 can run uncached Compile/copyResources twice in parallel (compileIncremental + compile)
+  // concurrentRestrictions := Seq(Tags.limitAll(1))
 )
 
 lazy val mojozSettings = Seq(
@@ -135,11 +126,6 @@ lazy val assemblySettings = Seq(
         MergeStrategy.concat(conflicts.reverse)
       }
 
-    case PathList("jakarta", "mail", _ @ _*) =>
-      MergeStrategy.first
-    case PathList("jakarta", "activation", _ @ _*) =>
-      MergeStrategy.first
-
     case x if x.endsWith("logback-test.xml")          => MergeStrategy.discard
     case x if x.endsWith("logback-test.example.xml")  => MergeStrategy.discard
 
@@ -156,14 +142,7 @@ lazy val root = (project in file("."))
     name := "$name$",
     libraryDependencies ++= dependencies ++ testsDependencies,
 
-    // dependency overrides: force the single com.sun.* activation + mail impl
-    dependencyOverrides ++= Seq(
-      "com.sun.activation" % "jakarta.activation" % comSunActivationV,
-      "com.sun.mail"       % "jakarta.mail"       % comSunMailV
-    ),
-
     resolvers ++= Seq(
-      "snapshots" at "https://central.sonatype.com/repository/maven-snapshots",
       "Typesafe Simple Repository" at "https://repo.typesafe.com/typesafe/simple/maven-releases",
       "MavenRepository" at "https://mvnrepository.com"
     ),

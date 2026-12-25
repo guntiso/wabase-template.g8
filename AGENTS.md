@@ -63,7 +63,7 @@ Defined in `src/main/g8/default.properties`:
 - Scheduled jobs via Pekko Quartz (`cron_job.yaml`)
 - GraalVM JS engine for YAML-defined validation rules
 - PDF rendering (Flying Saucer)
-- SMTP email (Simple Java Mail)
+- SMTP email (Simple Java Mail), with a YAML `email html` action example and GreenMail business tests
 
 **Database:** HSQLDB in-memory by default; PostgreSQL via `.env` overrides.
 
@@ -73,8 +73,8 @@ Defined in `src/main/g8/default.properties`:
 
 - Scala 3.9.0
 - Java 25 required
-- sbt 2.1.3
-- Wabase `8.1.4`
+- sbt 2.1.4
+- Wabase `9.0.0`
 - Integration tests in separate `it` sbt subproject (`src/it/`)
 - Test framework: ScalaTest 3.2.20
-- SMTP: Simple Java Mail 9.3.2
+- SMTP: Simple Java Mail 9.3.13
